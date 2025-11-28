@@ -1,0 +1,1 @@
+{"rustc":1403638587605749081,"features":"","declared_features":"","target":0,"profile":0,"path":0,"deps":[[13548984313718623784,"build_script_build",false,14961764663888703138]],"local":[{"RerunIfChanged":{"output":"wasm32-unknown-unknown/release/build/serde-385ebad1c77e048d/output","paths":["build.rs"]}}],"rustflags":["-C","link-arg=-s"],"config":0,"compile_kind":0}

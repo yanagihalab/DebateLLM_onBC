@@ -1,0 +1,1 @@
+adc996b9bec0ab870c8334432fd23d684264e7b78210ebcd975b11235f603be8  debate_contract.wasm
