@@ -113,6 +113,33 @@ docker build -t injective-ubuntu .
 
 ---
 
+## walletの作成とアドレスの確認
+
+```bash
+# 3-1) 鍵作成（対話あり → -it）
+docker run --rm -it \
+  --entrypoint /usr/local/bin/entrypoint.cli.sh \
+  -v "$PWD/cli-entrypoint.sh:/usr/local/bin/entrypoint.cli.sh:ro" \
+  -v ~/.injective:/home/inj/.injective \
+  -e INJ_NODE=https://k8s.testnet.tm.injective.network:443 \
+  -e INJ_CHAIN_ID=injective-888 \
+  injective-ubuntu \
+  keys add mykey --keyring-backend test
+
+# 3-2) アドレス取得（変数代入 → -i、末尾の \r 除去）
+MY_ADDR=$(
+  docker run --rm -i \
+    --entrypoint /usr/local/bin/entrypoint.cli.sh \
+    -v "$PWD/cli-entrypoint.sh:/usr/local/bin/entrypoint.cli.sh:ro" \
+    -v ~/.injective:/home/inj/.injective \
+    -e INJ_NODE=https://k8s.testnet.tm.injective.network:443 \
+    -e INJ_CHAIN_ID=injective-888 \
+    injective-ubuntu \
+    keys show mykey -a --keyring-backend test | tr -d '\r'
+)
+echo "MY_ADDR=${MY_ADDR}"
+```
+
 ## Configure client.py / client.py の設定
 
 `client.py` の先頭付近には、設定ブロックがあります：

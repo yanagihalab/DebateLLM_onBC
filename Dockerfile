@@ -1,9 +1,11 @@
-# 例: 既存の Dockerfile に追加
+FROM injectivelabs/injective-core:v1.17.0
+
 COPY cli-entrypoint.sh /usr/local/bin/cli-entrypoint.sh
 RUN chmod +x /usr/local/bin/cli-entrypoint.sh
 
-ENTRYPOINT ["/usr/local/bin/cli-entrypoint.sh"]
+# tini をインストール（Debian/Ubuntu ベースの場合）
+RUN apt-get update && apt-get install -y --no-install-recommends tini && \
+    rm -rf /var/lib/apt/lists/*
 
-# CLI 専用のエントリポイントに変更（tini は任意）
-ENTRYPOINT ["tini","--","/usr/local/bin/cli-entrypoint.sh"]
-# CMD は未指定（docker run 時の引数が injectived のサブコマンドになる）
+# entrypoint を tini 経由にする
+ENTRYPOINT ["tini", "--", "/usr/local/bin/cli-entrypoint.sh"]
